@@ -9,6 +9,12 @@ import SwiftUI
 
 @main
 struct DemonicMusicEditorApp: App {
+    init() {
+        // Reste früherer Sitzungen (Import-Kopien, nicht geteilte Exporte) entfernen.
+        AudioImporter.cleanUpAll()
+        OfflineExporter.cleanUpAll()
+    }
+
     var body: some Scene {
         WindowGroup {
             ContentView()
